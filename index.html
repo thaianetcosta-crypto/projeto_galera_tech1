@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galera Tech - Powered by Apeti</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --azul: #009bd6;
+            --azul-escuro: #006f9f;
+            --azul-claro: #e9f8ff;
+            --amarelo: #f8b000;
+            --cinza: #4a4a4a;
+            --cinza-escuro: #303030;
+            --cinza-claro: #f5f7fa;
+            --branco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--cinza);
+            background-color: var(--cinza-claro);
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .navbar {
+            background-color: var(--branco);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .navbar-brand img {
+            height: 58px;
+            object-fit: contain;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--cinza);
+        }
+
+        .nav-link:hover {
+            color: var(--azul);
+        }
+
+        .btn-gt {
+            background-color: var(--azul);
+            color: var(--branco);
+            border-radius: 40px;
+            padding: 12px 26px;
+            font-weight: 700;
+            border: none;
+        }
+
+        .btn-gt:hover {
+            background-color: var(--amarelo);
+            color: var(--branco);
+        }
+
+        .btn-outline-gt {
+            border: 2px solid var(--azul);
+            color: var(--azul);
+            border-radius: 40px;
+            padding: 12px 26px;
+            font-weight: 700;
+        }
+
+        .btn-outline-gt:hover {
+            background-color: var(--azul);
+            color: var(--branco);
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.35rem;
+            font-weight: 900;
+            color: var(--cinza-escuro);
+            line-height: 1.15;
+        }
+
+        .section-text {
+            font-size: 1.05rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--azul-claro);
+            color: var(--azul-escuro);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+
+        /* HERO CAROUSEL */
+        .hero-carousel {
+            position: relative;
+            overflow: hidden;
+            background-color: #111;
+        }
+
+        .hero-bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-slide {
+            min-height: 640px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: #fff;
+        }
+
+        .hero-slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(0, 0, 0, 0.78),
+                    rgba(0, 0, 0, 0.42),
+                    rgba(0, 155, 214, 0.18));
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-slide::after {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            right: -180px;
+            top: -160px;
+            border-radius: 50%;
+            background-color: rgba(248, 176, 0, 0.26);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #carouselHeroGaleraTech {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 720px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.7rem;
+            line-height: 1.05;
+            font-weight: 900;
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 span {
+            color: var(--azul-escuro);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            max-width: 640px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--azul);
+            color: #222;
+            padding: 9px 18px;
+            border-radius: 40px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .hero-info-card {
+            background-color: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 32px;
+            max-width: 520px;
+        }
+
+        .hero-info-card strong {
+            color: #fff;
+        }
+
+        #carouselHeroGaleraTech .carousel-control-prev,
+        #carouselHeroGaleraTech .carousel-control-next {
+            width: 58px;
+            height: 58px;
+            background-color: rgba(255, 255, 255, 0.18);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 1;
+            backdrop-filter: blur(6px);
+            z-index: 10;
+        }
+
+        #carouselHeroGaleraTech .carousel-control-prev {
+            left: 28px;
+        }
+
+        #carouselHeroGaleraTech .carousel-control-next {
+            right: 28px;
+        }
+
+        #carouselHeroGaleraTech .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #fff;
+            opacity: 0.6;
+        }
+
+        #carouselHeroGaleraTech .carousel-indicators .active {
+            background-color: var(--amarelo);
+            opacity: 1;
+        }
+
+        /* IMPACTO */
+        .impact-wrapper {
+            margin-top: 30px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .impact-card {
+            background-color: var(--branco);
+            border-radius: 24px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.09);
+            border-bottom: 5px solid var(--azul);
+        }
+
+        .impact-card h3 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--azul);
+        }
+
+        .impact-card i {
+            font-size: 34px;
+            color: var(--amarelo);
+            margin-bottom: 14px;
+            padding: 30px;
+        }
+
+        /* SOBRE */
+        .about-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            width: 100%;
+            height: 420px;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 28px;
+            transition: transform 0.4s ease;
+        }
+
+        .about-img-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            background: linear-gradient(to top,
+                    rgba(0, 155, 214, 0.85),
+                    rgba(0, 155, 214, 0.25),
+                    transparent);
+            pointer-events: none;
+        }
+
+        .about-img-wrapper:hover .about-img {
+            transform: scale(1.03);
+        }
+
+        #sobre {
+            padding-top: 30px;
+        }
+
+        /* JORNADA */
+        .journey {
+            background-color: var(--branco);
+        }
+
+        .step-card {
+            background-color: var(--azul-claro);
+            border-radius: 24px;
+            padding: 28px;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--amarelo);
+            color: #333;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        /* APRENDIZADO - AJUSTE DE UI/UX */
+        #aprendizado {
+            padding-top: 55px;
+            padding-bottom: 55px;
+        }
+
+        #aprendizado .mb-5 {
+            margin-bottom: 2rem !important;
+        }
+
+        #aprendizado .section-title {
+            font-size: 2.05rem;
+            margin-bottom: 10px;
+        }
+
+        #aprendizado .section-text {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        #aprendizado .row.g-4 {
+            --bs-gutter-x: 1.25rem;
+            --bs-gutter-y: 1.25rem;
+        }
+
+        .learn-card {
+            background-color: var(--branco);
+            border-radius: 22px;
+            padding: 26px 24px;
+            height: 100%;
+            min-height: 205px;
+            transition: 0.3s;
+            border: 1px solid #e8eef3;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .learn-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+        }
+
+        .learn-card i {
+            font-size: 32px;
+            color: var(--azul);
+            margin-bottom: 14px;
+        }
+
+        .learn-card h5 {
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .learn-card p {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            margin-bottom: 0;
+        }
+
+        /* PARA QUEM É */
+        .audience-box {
+            background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+            border-radius: 34px;
+            padding: 55px;
+            color: var(--branco);
+        }
+
+        .audience-item {
+            background-color: rgba(255, 255, 255, 0.13);
+            border-radius: 18px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        /* EXPERIÊNCIAS */
+        .experience-section {
+            background-color: var(--branco);
+        }
+
+        .experience-feature {
+            border-radius: 34px;
+            overflow: hidden;
+            position: relative;
+            min-height: 430px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .experience-feature img {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+        }
+
+        .experience-feature-content {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 34px;
+            color: #fff;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+        }
+
+        .experience-card {
+            background-color: #fff;
+            border-radius: 26px;
+            padding: 28px;
+            height: 100%;
+            border: 1px solid #edf0f3;
+            transition: 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .experience-icon {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background-color: var(--azul-claro);
+            color: var(--azul);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .experience-card h5 {
+            font-weight: 800;
+        }
+
+        /* CARROSSEL EXPERIÊNCIAS */
+        .exp-carousel-wrap {
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            height: 550px;
+        }
+
+        .exp-track {
+            display: flex;
+            height: 550px;
+            transition: transform 0.6s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .exp-slide {
+            min-width: 100%;
+            height: 550px;
+            position: relative;
+        }
+
+        .exp-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .exp-slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent 60%);
+        }
+
+        .exp-slide-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 28px;
+            color: #fff;
+        }
+
+        .exp-slide-tag {
+            display: inline-block;
+            background: #f8b000;
+            color: #222;
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .exp-slide-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin: 0 0 4px;
+        }
+
+        .exp-slide-desc {
+            font-size: 0.9rem;
+            opacity: 0.88;
+            margin: 0;
+        }
+
+        .exp-progress-bar {
+            height: 3px;
+            background: rgba(255, 255, 255, 0.25);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .exp-progress-fill {
+            height: 100%;
+            background: #f8b000;
+        }
+
+        .exp-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+
+        .exp-btn:hover {
+            background: rgba(0, 155, 214, 0.7);
+        }
+
+        .exp-btn.prev {
+            left: 14px;
+        }
+
+        .exp-btn.next {
+            right: 14px;
+        }
+
+        .exp-dots {
+            display: flex;
+            gap: 7px;
+            justify-content: center;
+            position: absolute;
+            bottom: 14px;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .exp-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .exp-dot.active {
+            background: #f8b000;
+            width: 22px;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+
+            .exp-slide,
+            .exp-carousel-wrap {
+                min-height: 330px;
+                height: 330px;
+            }
+
+            .exp-btn {
+                display: none;
+            }
+        }
+
+        /* DEPOIMENTOS */
+        .testimonials-modern {
+            background-color: var(--cinza-claro);
+        }
+
+        .main-testimonial {
+            background: linear-gradient(135deg, #f7fbff, #ffffff);
+            border-radius: 34px;
+            padding: 46px;
+            height: 100%;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+            border: 1px solid #e8eef3;
+        }
+
+        .quote-icon {
+            font-size: 58px;
+            color: var(--amarelo);
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.45rem;
+            line-height: 1.6;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .main-testimonial img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--azul-claro);
+        }
+
+        .side-testimonial {
+            background-color: var(--azul-claro);
+            border-radius: 24px;
+            padding: 26px;
+            border-left: 6px solid var(--azul);
+        }
+
+        .side-testimonial strong,
+        .side-testimonial small {
+            display: block;
+        }
+
+        /* INSTAGRAM */
+        .instagram-section {
+            background-color: var(--branco);
+        }
+
+        .insta-feature-card {
+            display: block;
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            min-height: 390px;
+            color: #fff;
+            text-decoration: none;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+        }
+
+        .insta-feature-card video {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .insta-content {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 28px;
+            background: linear-gradient(to top,
+                    rgba(0, 0, 0, 0.78),
+                    transparent);
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .insta-content.hidden {
+            opacity: 0;
+        }
+
+        .insta-content span {
+            background-color: var(--amarelo);
+            color: #333;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .insta-content h5 {
+            margin-top: 14px;
+            font-weight: 800;
+        }
+
+        /* PARCEIROS */
+        .partners-section {
+            background-color: var(--cinza-claro);
+        }
+
+        .partner-slide-card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 28px 18px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid #edf0f3;
+            transition: 0.3s;
+        }
+
+        .partner-slide-card:hover {
+            transform: translateY(-6px);
+            background-color: var(--azul-claro);
+        }
+
+        .partner-slide-card img {
+            max-width: 110px;
+            max-height: 60px;
+            object-fit: contain;
+        }
+
+        .partner-slide-card span {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #444;
+        }
+
+        .custom-carousel-arrow {
+            width: 48px;
+            height: 48px;
+            background-color: var(--azul);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 1;
+        }
+
+        .custom-carousel-arrow i {
+            color: #fff;
+            font-size: 26px;
+        }
+
+        #carouselParceiros .carousel-control-prev {
+            left: -24px;
+        }
+
+        #carouselParceiros .carousel-control-next {
+            right: -24px;
+        }
+
+        .supporters-strip {
+            background-color: #ffffff;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        .supporters-strip p {
+            font-weight: 700;
+            color: #666;
+        }
+
+        .supporters-logos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 26px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .supporters-logos img {
+            max-height: 46px;
+            max-width: 120px;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.75;
+            transition: 0.3s;
+        }
+
+        .supporters-logos img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* CTA */
+        .cta-final {
+            background: linear-gradient(135deg, #fffb00, #0084ff);
+            color: var(--branco);
+            border-radius: 34px;
+            padding: 70px 30px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--branco);
+            padding: 55px 0 20px;
+        }
+
+        .footer-logo {
+            max-height: 65px;
+        }
+
+        .whatsapp-fixed {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            background-color: #25d366;
+            color: white;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            text-decoration: none;
+            z-index: 999;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .about-img-wrapper {
+                height: 320px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .learn-card {
+                min-height: 190px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 55px 0;
+            }
+
+            .hero-slide {
+                min-height: 620px;
+                padding: 70px 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.45rem;
+            }
+
+            .hero-content p {
+                font-size: 1.05rem;
+            }
+
+            #carouselHeroGaleraTech .carousel-control-prev,
+            #carouselHeroGaleraTech .carousel-control-next {
+                display: none;
+            }
+
+            .impact-wrapper {
+                margin-top: 30px;
+            }
+
+            .about-box,
+            .audience-box {
+                padding: 32px;
+            }
+
+            .section-title {
+                font-size: 1.9rem;
+            }
+
+            .about-img {
+                height: 320px;
+            }
+
+            #aprendizado {
+                padding-top: 45px;
+                padding-bottom: 45px;
+            }
+
+            #aprendizado .section-title {
+                font-size: 1.75rem;
+            }
+
+            .learn-card {
+                min-height: auto;
+                padding: 24px;
+            }
+
+            .experience-feature,
+            .experience-feature img {
+                min-height: auto;
+                height: 330px;
+            }
+
+            .testimonial-text {
+                font-size: 1.15rem;
+            }
+
+            .main-testimonial {
+                padding: 30px;
+            }
+
+            #carouselParceiros .carousel-control-prev {
+                left: 0;
+            }
+
+            #carouselParceiros .carousel-control-next {
+                right: 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">
+                <img src="https://lirp.cdn-website.com/a2a6fc2a/dms3rep/multi/opt/logo-galera-tech-b568ddbe-640w.png"
+                    alt="Galera Tech">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#jornada">Jornada</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#aprendizado">Aprendizado</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experiencias">Experiências</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#depoimentos">Depoimentos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#instagram">Instagram</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#padrinhos">Padrinhos</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-gt" href="#contato">Participar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SLIDER -->
+    <!-- HERO SLIDER -->
+    <section class="hero-carousel" id="inicio">
+
+        <video class="hero-bg-video" autoplay muted loop playsinline>
+            <source src="img/Vídeo Hero.mov" type="video/mp4">
+        </video>
+
+        <div id="carouselHeroGaleraTech" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselHeroGaleraTech" data-bs-slide-to="0"
+                    class="active"></button>
+
+                <button type="button" data-bs-target="#carouselHeroGaleraTech" data-bs-slide-to="1"></button>
+
+                <button type="button" data-bs-target="#carouselHeroGaleraTech" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+
+
+                <!-- SLIDE 1 -->
+                <div class="carousel-item active">
+                    <div class="hero-slide">
+                        <div class="container">
+                            <div class="hero-content">
+                                <span class="hero-badge">Capacitação gratuita em tecnologia</span>
+                                <h1>Jovens preparados para o <span>futuro da tecnologia</span></h1>
+                                <p>
+                                    O Galera Tech conecta estudantes, empresas, mentores e oportunidades reais
+                                    para transformar conhecimento em carreira, autonomia e futuro profissional.
+                                </p>
+
+                                <div class="d-flex flex-wrap gap-3 mt-4">
+                                    <a href="#contato" class="btn btn-gt rounded-pill px-4 py-3 fw-bold">Quero
+                                        participar</a>
+                                    <a href="#contato" class="btn btn-light rounded-pill px-4 py-3 fw-bold">
+                                        Quero apoiar
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2 -->
+                <div class="carousel-item">
+                    <div class="hero-slide">
+                        <div class="container">
+                            <div class="hero-content">
+                                <span class="hero-badge">Aprender, praticar e se conectar</span>
+                                <h1>Experiências que aproximam jovens do <span>mercado</span></h1>
+                                <p>
+                                    Aulas práticas, desafios, mentorias e contato com profissionais ajudam os
+                                    participantes a enxergar caminhos possíveis dentro da tecnologia.
+                                </p>
+
+                                <div class="d-flex flex-wrap gap-3 mt-4">
+                                    <a href="#experiencias" class="btn btn-gt rounded-pill px-4 py-3 fw-bold">Ver
+                                        experiências</a>
+                                    <a href="#sobre" class="btn btn-light rounded-pill px-4 py-3 fw-bold">
+                                        Conheça o projeto
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3 -->
+                <div class="carousel-item">
+                    <div class="hero-slide">
+                        <div class="container">
+                            <div class="hero-content">
+                                <span class="hero-badge">Empresas e parceiros</span>
+                                <h1>Juntos, abrimos portas para <span>novas trajetórias</span></h1>
+                                <p>
+                                    Padrinhos e parceiros fortalecem o projeto e ajudam jovens a transformar
+                                    aprendizado em possibilidades reais de futuro.
+                                </p>
+
+                                <div class="d-flex flex-wrap gap-3 mt-4">
+                                    <a href="#contato" class="btn btn-gt rounded-pill px-4 py-3 fw-bold">Quero ser
+                                        parceiro</a>
+                                    <a href="#instagram" class="btn btn-light rounded-pill px-4 py-3 fw-bold">
+                                        Ver bastidores
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselHeroGaleraTech"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselHeroGaleraTech"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+    </section>
+
+    <!-- IMPACTO -->
+    <section class="container impact-wrapper">
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <div class="impact-card">
+                    <i class="bi bi-calendar-event"></i>
+                    <h3>+5</h3>
+                    <p class="mb-0">edições realizadas com jovens da região.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="impact-card">
+                    <i class="bi bi-clock-history"></i>
+                    <h3>1200h</h3>
+                    <p class="mb-0">de aulas, mentorias e experiências práticas.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="impact-card">
+                    <i class="bi bi-mortarboard"></i>
+                    <h3>+90</h3>
+                    <p class="mb-0">alunos impactados por tecnologia e oportunidades.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="impact-card">
+                    <i class="bi bi-buildings"></i>
+                    <h3>+45</h3>
+                    <p class="mb-0">empresas apoiadoras.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="container section-padding" id="sobre">
+        <div class="about-box">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="about-img-wrapper">
+                        <img src="img/imgemSobre.png" class="about-img" class="about-img" alt="Projeto Galera Tech">
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <span class="tag">Sobre o projeto</span>
+                    <h2 class="section-title">Muito além de um curso de tecnologia</h2>
+
+                    <p class="section-text mt-3">
+                        O Galera Tech é uma iniciativa de formação gratuita para jovens do ensino médio,
+                        com foco em programação, habilidades profissionais, empreendedorismo e conexão
+                        com o mercado.
+                    </p>
+
+                    <p class="section-text">
+                        A proposta é criar uma experiência prática, acolhedora e transformadora,
+                        aproximando os participantes de empresas, profissionais e oportunidades reais
+                        no setor de tecnologia.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JORNADA -->
+    <section class="journey section-padding" id="jornada">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="tag">Jornada do participante</span>
+                <h2 class="section-title">Como a experiência acontece</h2>
+                <p class="section-text mx-auto" style="max-width: 720px;">
+                    Uma trilha organizada para que o jovem entre, aprenda, pratique,
+                    se conecte com pessoas e enxergue novas possibilidades.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h5 class="fw-bold">Inscrição</h5>
+                        <p>O jovem se inscreve e participa do processo de seleção.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h5 class="fw-bold">Formação</h5>
+                        <p>Aulas práticas com tecnologia, programação e desafios criativos.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h5 class="fw-bold">Mentoria</h5>
+                        <p>Contato com profissionais, empresas e experiências reais de mercado.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h5 class="fw-bold">Futuro</h5>
+                        <p>O aluno sai mais preparado para estudar, trabalhar e empreender.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APRENDIZADO -->
+    <section class="container section-padding" id="aprendizado">
+        <div class="text-center mb-5">
+            <span class="tag">Aprendizado</span>
+            <h2 class="section-title">O que o aluno desenvolve</h2>
+            <p class="section-text mx-auto" style="max-width: 740px;">
+                A formação combina conhecimento técnico, competências humanas e visão de carreira.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="learn-card">
+                    <i class="bi bi-code-slash"></i>
+                    <h5>Programação</h5>
+                    <p>Raciocínio lógico, desenvolvimento de soluções e primeiros códigos.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="learn-card">
+                    <i class="bi bi-people"></i>
+                    <h5>Trabalho em equipe</h5>
+                    <p>Comunicação, colaboração, criatividade e responsabilidade coletiva.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="learn-card">
+                    <i class="bi bi-lightbulb"></i>
+                    <h5>Empreendedorismo</h5>
+                    <p>Como transformar ideias em possibilidades reais de projeto e negócio.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="learn-card">
+                    <i class="bi bi-briefcase"></i>
+                    <h5>Carreira</h5>
+                    <p>Contato com empresas, mercado de trabalho e oportunidades profissionais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section class="container section-padding">
+        <div class="audience-box">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-5">
+                    <span class="tag bg-white">Para quem é</span>
+                    <h2 class="fw-bold mt-3">Uma oportunidade para jovens que querem começar</h2>
+                    <p class="mt-3">
+                        O Galera Tech é voltado para estudantes que desejam conhecer tecnologia,
+                        desenvolver habilidades e se aproximar do mercado.
+                    </p>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="audience-item">
+                                <strong>Jovens do ensino médio</strong>
+                                <p class="mb-0 small">Principalmente estudantes de escolas públicas.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="audience-item">
+                                <strong>Iniciantes em tecnologia</strong>
+                                <p class="mb-0 small">Não precisa ter experiência prévia para começar.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="audience-item">
+                                <strong>Empresas apoiadoras</strong>
+                                <p class="mb-0 small">Organizações que desejam investir em impacto social.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="audience-item">
+                                <strong>Mentores e parceiros</strong>
+                                <p class="mb-0 small">Profissionais que podem contribuir com conhecimento.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIÊNCIAS -->
+    <!-- EXPERIÊNCIAS -->
+    <section class="experience-section section-padding" id="experiencias">
+        <div class="container">
+
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-7">
+                    <span class="tag">Experiências</span>
+                    <h2 class="section-title">Vivências que aproximam os jovens do mercado</h2>
+                    <p class="section-text">
+                        Além das aulas, o Galera Tech promove encontros, visitas, conversas e atividades que ampliam
+                        a visão dos participantes sobre carreira, tecnologia e futuro.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+
+                <!-- CARROSSEL -->
+                <div class="col-lg-6">
+                    <div class="exp-carousel-wrap">
+                        <div class="exp-track" id="expTrack">
+
+                            <div class="exp-slide">
+                                <img src="img/aulas.jpg" alt="Aulas práticas">
+                                <div class="exp-slide-overlay"></div>
+                                <div class="exp-slide-info">
+                                    <span class="exp-slide-tag">Aulas práticas</span>
+                                    <p class="exp-slide-title">Jovens criando seus primeiros projetos</p>
+                                    <p class="exp-slide-desc">Programação e lógica na prática, do zero ao projeto real.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="exp-slide">
+                                <img src="img/visitas.png" alt="Visitas técnicas">
+                                <div class="exp-slide-overlay"></div>
+                                <div class="exp-slide-info">
+                                    <span class="exp-slide-tag">Visitas técnicas</span>
+                                    <p class="exp-slide-title">Contato com ambientes reais de inovação</p>
+                                    <p class="exp-slide-desc">Os alunos visitam empresas e conhecem o mercado por
+                                        dentro.</p>
+                                </div>
+                            </div>
+
+                            <div class="exp-slide">
+                                <img src="img/palestra.jpg" alt="Palestras">
+                                <div class="exp-slide-overlay"></div>
+                                <div class="exp-slide-info">
+                                    <span class="exp-slide-tag">Palestras</span>
+                                    <p class="exp-slide-title">Conversas com profissionais do mercado</p>
+                                    <p class="exp-slide-desc">Histórias reais de carreira que inspiram e abrem
+                                        horizontes.</p>
+                                </div>
+                            </div>
+
+                            <div class="exp-slide">
+                                <img src="img/workshop.jpg" alt="Desafios práticos">
+                                <div class="exp-slide-overlay"></div>
+                                <div class="exp-slide-info">
+                                    <span class="exp-slide-tag">Desafios práticos</span>
+                                    <p class="exp-slide-title">Criar, experimentar e resolver problemas</p>
+                                    <p class="exp-slide-desc">Equipes enfrentam desafios reais de forma colaborativa.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="exp-slide">
+                                <img src="img/networking.jpg" alt="Networking">
+                                <div class="exp-slide-overlay"></div>
+                                <div class="exp-slide-info">
+                                    <span class="exp-slide-tag">Networking</span>
+                                    <p class="exp-slide-title">Conexão com empresas, mentores e oportunidades</p>
+                                    <p class="exp-slide-desc">Relacionamentos que abrem as portas do futuro
+                                        profissional.</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="exp-progress-bar">
+                            <div class="exp-progress-fill" id="expProgress"></div>
+                        </div>
+
+                        <div class="exp-dots" id="expDots"></div>
+
+                        <button class="exp-btn prev" onclick="expGo(expCurrent - 1)">&#8249;</button>
+                        <button class="exp-btn next" onclick="expGo(expCurrent + 1)">&#8250;</button>
+                    </div>
+                </div>
+
+                <!-- CARDS -->
+                <div class="col-lg-6">
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <div class="experience-card" onclick="expGo(1)">
+                                <div class="experience-icon">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                <h5>Visitas técnicas</h5>
+                                <p>Contato com ambientes reais de inovação e tecnologia.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="experience-card" onclick="expGo(2)">
+                                <div class="experience-icon">
+                                    <i class="bi bi-person-video3"></i>
+                                </div>
+                                <h5>Palestras</h5>
+                                <p>Conversas com profissionais e especialistas do mercado.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="experience-card" onclick="expGo(3)">
+                                <div class="experience-icon">
+                                    <i class="bi bi-lightning-charge"></i>
+                                </div>
+                                <h5>Desafios práticos</h5>
+                                <p>Atividades para criar, experimentar e resolver problemas.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="experience-card" onclick="expGo(4)">
+                                <div class="experience-icon">
+                                    <i class="bi bi-people-fill"></i>
+                                </div>
+                                <h5>Networking</h5>
+                                <p>Conexão com empresas, mentores, colegas e oportunidades.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <script>
+        const expTotal = document.querySelectorAll('#expTrack .exp-slide').length;
+        let expCurrent = 0;
+        let expTimer;
+
+        const expDotsEl = document.getElementById('expDots');
+        for (let i = 0; i < expTotal; i++) {
+            const d = document.createElement('div');
+            d.className = 'exp-dot' + (i === 0 ? ' active' : '');
+            d.addEventListener('click', () => expGo(i));
+            expDotsEl.appendChild(d);
+        }
+
+        function expGo(n) {
+            expCurrent = (n + expTotal) % expTotal;
+            document.getElementById('expTrack').style.transform = 'translateX(-' + (expCurrent * 100) + '%)';
+            expDotsEl.querySelectorAll('.exp-dot').forEach((d, i) => d.classList.toggle('active', i === expCurrent));
+            clearInterval(expTimer);
+            const p = document.getElementById('expProgress');
+            p.style.transition = 'none';
+            p.style.width = '0%';
+            setTimeout(() => {
+                p.style.transition = 'width 4000ms linear';
+                p.style.width = '100%';
+            }, 30);
+            expTimer = setInterval(() => expGo(expCurrent + 1), 4000);
+        }
+
+        expGo(0);
+    </script>
+
+    <!-- DEPOIMENTOS MODERNOS
+    <section class="testimonials-modern section-padding" id="depoimentos">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="tag">Depoimentos</span>
+                <h2 class="section-title">Histórias que mostram o impacto do Galera Tech</h2>
+                <p class="section-text mx-auto" style="max-width: 720px;">
+                    Alunos, padrinhos, mentores e parceiros compartilham como o projeto transforma trajetórias.
+                </p>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7">
+                    <div class="main-testimonial">
+                        <div class="quote-icon">
+                            <i class="bi bi-quote"></i>
+                        </div>
+
+                        <p class="testimonial-text">
+                            “O Galera Tech me mostrou que tecnologia também é para mim. Aprendi programação,
+                            conheci pessoas incríveis e comecei a enxergar novas possibilidades para o meu futuro.”
+                        </p>
+
+                        <div class="d-flex align-items-center gap-3 mt-4">
+                            <img src="img/depoimento-aluno.jpg" alt="Aluno Galera Tech">
+                            <div>
+                                <h5 class="mb-0">Nome do aluno</h5>
+                                <small>Participante Galera Tech</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="side-testimonial mb-4">
+                        <p>
+                            “Apoiar o Galera Tech é investir em jovens talentos e no futuro da tecnologia em Rio Preto.”
+                        </p>
+                        <strong>Nome do padrinho</strong>
+                        <small>Empresa apoiadora</small>
+                    </div>
+
+                    <div class="side-testimonial mb-4">
+                        <p>
+                            “O projeto aproxima os alunos da realidade do mercado e cria oportunidades concretas.”
+                        </p>
+                        <strong>Nome</strong>
+                        <small>Profissional de tecnologia</small>
+                    </div>
+
+                    <div class="side-testimonial">
+                        <p>
+                            “Foi uma experiência que mudou minha visão sobre carreira, estudo e futuro.”
+                        </p>
+                        <strong>Nome</strong>
+                        <small>Aluno Galera Tech</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- DEPOIMENTOS MODERNOS DINÂMICOS -->
+    <section class="testimonials-modern section-padding" id="depoimentos">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="tag">Depoimentos</span>
+                <h2 class="section-title">Histórias que mostram o impacto do Galera Tech</h2>
+                <p class="section-text mx-auto" style="max-width: 720px;">
+                    Alunos, padrinhos, mentores e parceiros compartilham como o projeto transforma trajetórias.
+                </p>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7">
+                    <div class="main-testimonial" id="depoimentoPrincipal">
+                        <div class="quote-icon">
+                            <i class="bi bi-quote"></i>
+                        </div>
+
+                        <p class="testimonial-text">
+                            Carregando depoimento...
+                        </p>
+
+                        <div class="d-flex align-items-center gap-3 mt-4">
+                            <img src="img/ig_depoimento.jpg" alt="Depoimento Galera Tech">
+                            <div>
+                                <h5 class="mb-0">Galera Tech</h5>
+                                <small>Depoimento</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5" id="depoimentosLaterais">
+                    <div class="side-testimonial mb-4">
+                        <p>Carregando depoimentos...</p>
+                        <strong>Galera Tech</strong>
+                        <small>Depoimento</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- INSTAGRAM EM DESTAQUE -->
+    <!-- INSTAGRAM EM DESTAQUE -->
+    <section class="instagram-section section-padding" id="instagram">
+        <div class="container">
+
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-7">
+                    <span class="tag">Instagram</span>
+
+                    <h2 class="section-title">
+                        Acompanhe os bastidores do Galera Tech
+                    </h2>
+
+                    <p class="section-text">
+                        Veja registros das aulas, experiências,
+                        alunos, padrinhos e momentos que fazem parte
+                        dessa transformação.
+                    </p>
+                </div>
+
+                <div class="col-lg-5 text-lg-end">
+                    <a href="https://www.instagram.com/galera_tech/" target="_blank" class="btn btn-gt">
+
+                        <i class="bi bi-instagram"></i>
+                        Seguir no Instagram
+                    </a>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- VÍDEO 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="insta-feature-card">
+
+                        <video preload="metadata" poster="img/capa_aulapratica.png">
+
+                            <source src="img/vdo_aulapratica.mp4" type="video/mp4">
+
+                            Seu navegador não suporta vídeo.
+                        </video>
+
+                        <div class="insta-content">
+                            <span>Aulas práticas</span>
+
+                            <h5>
+                                Jovens criando seus primeiros projetos
+                                em tecnologia
+                            </h5>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- VÍDEO 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="insta-feature-card">
+
+                        <video preload="metadata" poster="img/capa_conexoes.png">
+
+                            <source src="img/vdo_conexoes.mp4" type="video/mp4">
+
+                            Seu navegador não suporta vídeo.
+                        </video>
+
+                        <div class="insta-content">
+                            <span>Conexões</span>
+
+                            <h5>
+                                Aprendizados que preparam
+                                para o mundo do trabalho
+                            </h5>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- VÍDEO 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="insta-feature-card">
+
+                        <video preload="metadata" poster="img/capa_experiencias.png">
+
+                            <source src="img/vdo_experiencias.MOV" type="video/mp4">
+
+                            Seu navegador não suporta vídeo.
+                        </video>
+
+                        <div class="insta-content">
+                            <span>Experiências</span>
+
+                            <h5>
+                                Bastidores de uma jornada
+                                de transformação
+                            </h5>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CARROSSEL DE APOIOS E PARCEIROS -->
+    <section class="partners-section section-padding" id="padrinhos">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="tag">Apoios e parceiros</span>
+                <h2 class="section-title">Quem acredita nessa transformação</h2>
+                <p class="section-text mx-auto" style="max-width: 740px;">
+                    O Galera Tech é fortalecido por instituições, empresas e profissionais que apoiam
+                    a formação de jovens para o futuro da tecnologia.
+                </p>
+            </div>
+
+            <div id="carouselParceiros" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2600">
+                <div class="carousel-inner">
+                    <!-- Primeira linha carrossel-->
+                    <div class="carousel-item active">
+                        <div class="row g-4 justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/logoApeti.webp" alt="Apeti">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/senac.png" alt="Senac">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/appSistemas.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/atmOut.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/beely.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/cashfast.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Segunda linha carrossel-->
+                    <div class="carousel-item">
+                        <div class="row g-4 justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/escale.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/expressoSalome.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/fielControl.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/goldSystem.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/gubolin.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/gvc.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <!-- Terceira linha carrossel-->
+                    <div class="carousel-item">
+                        <div class="row g-4 justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/hdauff.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/hublab.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/icav.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/informaS.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/mercatus.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/netspeed.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!-- Quarta linha carrosel -->
+                    <div class="carousel-item">
+                        <div class="row g-4 justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/ouro.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/proansi.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/shift.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/topaz.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/unimed.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-2">
+                                <div class="partner-slide-card">
+                                    <img src="logo_parceiro/visualStudio.png" alt="Parceiro">
+                                    <span></span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <button class="carousel-control-prev custom-carousel-arrow" type="button"
+                    data-bs-target="#carouselParceiros" data-bs-slide="prev">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <button class="carousel-control-next custom-carousel-arrow" type="button"
+                    data-bs-target="#carouselParceiros" data-bs-slide="next">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- MINI APOIADORES ESTÁTICOS -->
+            <div class="supporters-strip mt-5">
+                <p class="text-center mb-4">Também apoiam o Galera Tech</p>
+
+                <div class="supporters-logos">
+                    <img src="logo_parceiro/drUniforme.png" alt="Apoiador">
+                    <img src="logo_parceiro/lzTecnologia.png" alt="Apoiador">
+                    <img src="logo_parceiro/maluf.png" alt="Apoiador">
+                    <img src="logo_parceiro/tereos.png" alt="Apoiador">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="container section-padding" id="contato">
+        <div class="cta-final">
+            <span class="tag bg-white">Faça parte</span>
+            <h2 class="fw-bold mt-3">Ajude jovens a descobrirem um futuro na tecnologia</h2>
+            <p class="mt-3 mb-4">
+                Participe como aluno, padrinho, mentor, empresa apoiadora ou parceiro institucional.
+            </p>
+
+            <div class="d-flex justify-content-center flex-wrap gap-3">
+                <a href="https://forms.gle/VkdRtm56oPH4AWgf9" target="_blank"
+                    class="btn btn-light rounded-pill px-4 py-3 fw-bold">Quero participar</a>
+                <a href="https://wa.me/+5517996442507" target="_blank"
+                    class="btn btn-outline-light rounded-pill px-4 py-3 fw-bold">Quero apoiar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <img src="https://lirp.cdn-website.com/a2a6fc2a/dms3rep/multi/opt/logo-galera-tech-b568ddbe-640w.png"
+                        class="footer-logo mb-3" alt="Galera Tech">
+                    <p>
+                        Formação gratuita em tecnologia para jovens, conectando educação,
+                        empresas e oportunidades.
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5 class="fw-bold">Contato</h5>
+                    <p class="mb-1"><a class="bi bi-instagram text-decoration-none text-dark"
+                            href="https://www.instagram.com/galera_tech/" target="_blank"> @galera_tech</a></p>
+                    <p class="mb-1"><a class="bi bi-whatsapp text-decoration-none text-dark"
+                            href="https://wa.me/+5517996197053" target="_blank"> (17) 99619-7053</a></p>
+                    <p class="mb-1"><a class="bi bi-geo-alt text-decoration-none text-dark"
+                            href="https://maps.app.goo.gl/bpz6tYjE7WazxLc5A" target="_blank"> R. Joaquim Rodrigues, 1085
+                            - Sala 11 e 12 - Distrito do Parque, São José do Rio Preto - SP</a></p>
+
+                </div>
+
+                <div class="col-md-4">
+                    <h5 class="fw-bold">Links úteis</h5>
+                    <p class="mb-1"><a href="https://www.apeti.org.br/" target="_blank"
+                            class="text-decoration-none text-dark">Apeti</a></p>
+                    <p class="mb-1"><a href="https://forms.gle/VkdRtm56oPH4AWgf9" target="_blank"
+                            class="text-decoration-none text-dark">Inscrições</a></p>
+                    <p class="mb-1"><a href="https://wa.me/+5517996197053" target="_blank"
+                            class="text-decoration-none text-dark">Seja padrinho</a></p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="text-center">
+                <small>© 2026 Galera Tech | Powered by Apeti. Todos os direitos reservados.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FIXO -->
+    <a href="https://wa.me/+5517996197053" class="whatsapp-fixed" target="_blank" aria-label="WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Depoimentos randômicos via banco de dados -->
+    <script>
+        function escaparHTML(valor) {
+            const div = document.createElement("div");
+            div.textContent = valor ?? "";
+            return div.innerHTML;
+        }
+
+        function montarCargo(depoimento) {
+            const cargo = depoimento.cargo || "";
+            const empresa = depoimento.empresa || "";
+            if (cargo && empresa) {
+                return `${cargo} - ${empresa}`;
+            }
+            return cargo || empresa || depoimento.tipo || "Depoimento Galera Tech";
+        }
+
+        async function carregarDepoimentos() {
+            const principal = document.getElementById("depoimentoPrincipal");
+            const laterais = document.getElementById("depoimentosLaterais");
+
+            try {
+                const resposta = await fetch("api/depoimentos.php", {
+                    cache: "no-store"
+                });
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar depoimentos");
+                }
+
+                const dados = await resposta.json();
+
+                if (!dados.principal) {
+                    principal.innerHTML = `
+                        <div class="quote-icon"><i class="bi bi-quote"></i></div>
+                        <p class="testimonial-text">Ainda não há depoimentos cadastrados.</p>
+                    `;
+                    laterais.innerHTML = "";
+                    return;
+                }
+
+                const fotoPrincipal = dados.principal.foto || "img/depoimento-aluno.jpg";
+
+                principal.innerHTML = `
+                    <div class="quote-icon">
+                        <i class="bi bi-quote"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                        “${escaparHTML(dados.principal.texto)}”
+                    </p>
+
+                    <div class="d-flex align-items-center gap-3 mt-4">
+                        <img src="${escaparHTML(fotoPrincipal)}" alt="${escaparHTML(dados.principal.nome)}">
+                        <div>
+                            <h5 class="mb-0">${escaparHTML(dados.principal.nome)}</h5>
+                            <small>${escaparHTML(montarCargo(dados.principal))}</small>
+                        </div>
+                    </div>
+                `;
+
+                laterais.innerHTML = "";
+
+                dados.laterais.forEach((depoimento, indice) => {
+                    const margem = indice < dados.laterais.length - 1 ? "mb-4" : "";
+
+                    laterais.innerHTML += `
+                        <div class="side-testimonial ${margem}">
+                            <p>“${escaparHTML(depoimento.texto)}”</p>
+                            <strong>${escaparHTML(depoimento.nome)}</strong>
+                            <small>${escaparHTML(montarCargo(depoimento))}</small>
+                        </div>
+                    `;
+                });
+
+            } catch (erro) {
+                console.error(erro);
+
+                principal.innerHTML = `
+                    <div class="quote-icon"><i class="bi bi-quote"></i></div>
+                    <p class="testimonial-text">
+                        Não foi possível carregar os depoimentos no momento.
+                    </p>
+                `;
+
+                laterais.innerHTML = "";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", carregarDepoimentos);
+    </script>
+
+    <!--INSTAGRAM-->
+    <script>
+document.querySelectorAll('.insta-feature-card').forEach(card => {
+
+    const video = card.querySelector('video');
+    const content = card.querySelector('.insta-content');
+
+    card.addEventListener('click', () => {
+
+        if (video.paused) {
+
+            video.controls = true;
+
+            video.play();
+
+            content.classList.add('hidden');
+
+        }
+
+    });
+
+    video.addEventListener('play', () => {
+
+        video.controls = true;
+
+        content.classList.add('hidden');
+
+    });
+
+    video.addEventListener('pause', () => {
+
+        if (!video.ended) {
+
+            content.classList.remove('hidden');
+
+        }
+
+    });
+
+    video.addEventListener('ended', () => {
+
+        video.controls = false;
+
+        video.currentTime = 0;
+
+        content.classList.remove('hidden');
+
+    });
+
+});
+</script>
+
+
+</body>
+
+</html>
